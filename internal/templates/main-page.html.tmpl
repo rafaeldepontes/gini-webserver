@@ -87,7 +87,106 @@
 
             <div class="cta-group">
                 <a href="https://github.com/rafaeldepontes/gini" class="btn btn-primary" target="_blank" rel="noopener">View on GitHub</a>
+                <a href="#usage" class="btn btn-ghost">Usage &amp; Flags</a>
                 <a href="https://github.com/rafaeldepontes/gini/blob/main/LICENSE" class="btn btn-ghost" target="_blank" rel="noopener">MIT License</a>
+            </div>
+        </section>
+
+        <section class="docs-section" id="usage" aria-labelledby="usage-title">
+            <h2 id="usage-title">Usage</h2>
+            <p>Start with the interactive setup to choose the project name, Go module, Docker services, and Nix configuration.</p>
+
+            <div class="code-box">
+                <code>gini build</code>
+                <button class="copy-btn" type="button" aria-label="Copy interactive build command">Copy</button>
+            </div>
+            <p>Alternatively, use <code>gini b</code>.</p>
+
+            <h3>Non-interactive builds</h3>
+            <p>Use build flags to generate a project without answering prompts. The project name is required, and optional tools are disabled unless selected.</p>
+
+            <div class="code-box">
+                <code>gini build --name my-project --username my-user</code>
+                <button class="copy-btn" type="button" aria-label="Copy basic build command">Copy</button>
+            </div>
+            <div class="code-box">
+                <code>gini build --name my-api --username my-user --docker --dbs postgres,redis --brokers rabbitmq --nix</code>
+                <button class="copy-btn" type="button" aria-label="Copy Docker and Nix build command">Copy</button>
+            </div>
+            <div class="code-box">
+                <code>gini b -n my-app -u my-user -d --nix-compat</code>
+                <button class="copy-btn" type="button" aria-label="Copy shorthand build command">Copy</button>
+            </div>
+
+            <h3>Build flags</h3>
+            <div class="flags-table-wrapper" role="region" aria-label="Build flags reference" tabindex="0">
+                <table class="flags-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Flag</th>
+                            <th scope="col">Short</th>
+                            <th scope="col">Default</th>
+                            <th scope="col">Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row"><code>--name</code></th>
+                            <td><code>-n</code></td>
+                            <td>Required</td>
+                            <td>Name of the new project directory.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><code>--username</code></th>
+                            <td><code>-u</code></td>
+                            <td><code>username</code></td>
+                            <td>GitHub username for the generated Go module (<code>github.com/username/project</code>).</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><code>--docker</code></th>
+                            <td><code>-d</code></td>
+                            <td><code>false</code></td>
+                            <td>Generate a Dockerfile and Docker Compose.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><code>--databases</code> / <code>--dbs</code></th>
+                            <td>&mdash;</td>
+                            <td>None</td>
+                            <td>Select <code>postgres</code>, <code>mysql</code>, <code>sqlserver</code>, <code>mongo</code>, or <code>redis</code>. Implies <code>--docker</code>.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><code>--brokers</code></th>
+                            <td>&mdash;</td>
+                            <td>None</td>
+                            <td>Select <code>rabbitmq</code> or <code>kafka</code>. Implies <code>--docker</code>.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><code>--nix</code></th>
+                            <td>&mdash;</td>
+                            <td><code>false</code></td>
+                            <td>Generate <code>flake.nix</code>.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><code>--nix-compat</code></th>
+                            <td>&mdash;</td>
+                            <td><code>false</code></td>
+                            <td>Generate <code>default.nix</code> and <code>shell.nix</code>. Implies <code>--nix</code>.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <ul class="docs-notes">
+                <li>Use comma-separated lists or repeat <code>--databases</code> (or its alias <code>--dbs</code>) and <code>--brokers</code> to select multiple services. Names are case-insensitive; <code>postgresql</code> and <code>mongodb</code> are also accepted. Duplicate selections are ignored.</li>
+                <li>Optional tools are disabled unless selected. Explicitly disabling Docker or Nix while selecting options that require them returns an error.</li>
+                <li>The project name must be a new directory name in the current directory, starting with a letter or number and containing only letters, numbers, dots, underscores, or hyphens (not ending in a dot). Existing directories are not overwritten. Use interactive mode to initialize the current directory.</li>
+                <li>Git is initialized when available, as in interactive mode.</li>
+            </ul>
+
+            <p>Run the help command to see all available flags:</p>
+            <div class="code-box">
+                <code>gini build --help</code>
+                <button class="copy-btn" type="button" aria-label="Copy help command">Copy</button>
             </div>
         </section>
 
