@@ -66,7 +66,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Copy to clipboard logic
     document.querySelectorAll('.copy-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-            const code = document.querySelector('#install-code').innerText;
+            const code = btn.closest('.code-box').querySelector('code').textContent;
             navigator.clipboard.writeText(code).then(() => {
                 const originalText = btn.innerText;
                 btn.innerText = 'Copied!';
