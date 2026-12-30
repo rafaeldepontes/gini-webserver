@@ -342,6 +342,10 @@ h1 {
     text-align: left;
 }
 
+.service-alias-table {
+    min-width: 0;
+}
+
 .flags-table th,
 .flags-table td {
     padding: 12px 16px;
