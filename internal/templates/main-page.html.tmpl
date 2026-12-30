@@ -110,11 +110,11 @@
                 <button class="copy-btn" type="button" aria-label="Copy basic build command">Copy</button>
             </div>
             <div class="code-box">
-                <code>gini build --name my-api --username my-user --docker --dbs postgres,redis --brokers rabbitmq --nix</code>
+                <code>gini build --name my-api --username my-user --dbs psql,rd --mbs rmq --nix</code>
                 <button class="copy-btn" type="button" aria-label="Copy Docker and Nix build command">Copy</button>
             </div>
             <div class="code-box">
-                <code>gini b -n my-app -u my-user -d --nix-compat</code>
+                <code>gini b -n my-app -u my-user -c</code>
                 <button class="copy-btn" type="button" aria-label="Copy shorthand build command">Copy</button>
             </div>
 
@@ -143,32 +143,26 @@
                             <td>GitHub username for the generated Go module (<code>github.com/username/project</code>).</td>
                         </tr>
                         <tr>
-                            <th scope="row"><code>--docker</code></th>
-                            <td><code>-d</code></td>
-                            <td><code>false</code></td>
-                            <td>Generate a Dockerfile and Docker Compose.</td>
-                        </tr>
-                        <tr>
                             <th scope="row"><code>--databases</code> / <code>--dbs</code></th>
                             <td>&mdash;</td>
                             <td>None</td>
-                            <td>Select <code>postgres</code>, <code>mysql</code>, <code>sqlserver</code>, <code>mongo</code>, or <code>redis</code>. Implies <code>--docker</code>.</td>
+                            <td>Select <code>postgres</code>, <code>mysql</code>, <code>sqlserver</code>, <code>mongo</code>, or <code>redis</code>. Generates Docker files automatically.</td>
                         </tr>
                         <tr>
-                            <th scope="row"><code>--brokers</code></th>
+                            <th scope="row"><code>--brokers</code> / <code>--mbs</code></th>
                             <td>&mdash;</td>
                             <td>None</td>
-                            <td>Select <code>rabbitmq</code> or <code>kafka</code>. Implies <code>--docker</code>.</td>
+                            <td>Select <code>rabbitmq</code> or <code>kafka</code>. Generates Docker files automatically.</td>
                         </tr>
                         <tr>
                             <th scope="row"><code>--nix</code></th>
-                            <td>&mdash;</td>
+                            <td><code>-x</code></td>
                             <td><code>false</code></td>
                             <td>Generate <code>flake.nix</code>.</td>
                         </tr>
                         <tr>
                             <th scope="row"><code>--nix-compat</code></th>
-                            <td>&mdash;</td>
+                            <td><code>-c</code></td>
                             <td><code>false</code></td>
                             <td>Generate <code>default.nix</code> and <code>shell.nix</code>. Implies <code>--nix</code>.</td>
                         </tr>
@@ -177,11 +171,54 @@
             </div>
 
             <ul class="docs-notes">
-                <li>Use comma-separated lists or repeat <code>--databases</code> (or its alias <code>--dbs</code>) and <code>--brokers</code> to select multiple services. Names are case-insensitive; <code>postgresql</code> and <code>mongodb</code> are also accepted. Duplicate selections are ignored.</li>
-                <li>Optional tools are disabled unless selected. Explicitly disabling Docker or Nix while selecting options that require them returns an error.</li>
+                <li>Use comma-separated lists or repeat <code>--databases</code> (alias <code>--dbs</code>) and <code>--brokers</code> (alias <code>--mbs</code>) to select multiple services. Names and aliases are case-insensitive. Duplicate selections are ignored.</li>
+                <li>Selecting any database or broker automatically generates the Dockerfile and Docker Compose. Without services, non-interactive builds do not generate Docker files. Use interactive mode if you want Docker without services.</li>
+                <li>Optional tools are disabled unless selected. Explicitly disabling Nix while selecting compatibility files returns an error.</li>
                 <li>The project name must be a new directory name in the current directory, starting with a letter or number and containing only letters, numbers, dots, underscores, or hyphens (not ending in a dot). Existing directories are not overwritten. Use interactive mode to initialize the current directory.</li>
                 <li>Git is initialized when available, as in interactive mode.</li>
             </ul>
+
+            <h3>Database and message broker aliases</h3>
+            <div class="flags-table-wrapper" role="region" aria-label="Database and message broker aliases" tabindex="0">
+                <table class="flags-table service-alias-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Service</th>
+                            <th scope="col">Accepted names</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">PostgreSQL</th>
+                            <td><code>postgres</code>, <code>postgresql</code>, <code>psql</code></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">MySQL</th>
+                            <td><code>mysql</code>, <code>msql</code></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">SQL Server</th>
+                            <td><code>sqlserver</code>, <code>mssql</code></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">MongoDB</th>
+                            <td><code>mongo</code>, <code>mongodb</code>, <code>mdb</code></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Redis</th>
+                            <td><code>redis</code>, <code>rd</code></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">RabbitMQ</th>
+                            <td><code>rabbitmq</code>, <code>rmq</code></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Kafka</th>
+                            <td><code>kafka</code>, <code>kfk</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
 
             <p>Run the help command to see all available flags:</p>
             <div class="code-box">
